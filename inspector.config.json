@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "pbi-dax": {
+      "command": "node",
+      "args": [
+        "c:/projects/ey-helix-test-dax-mcp/dist/server.js"
+      ],
+      "transport": "stdio",
+      "env": {
+        "POWERBI_XMLA_ENDPOINT": "powerbi://api.powerbi.com/v1.0/myorg/{WORKSPACE_ID}",
+        "AZURE_TENANT_ID": "common"
+      }
+    }
+  }
+}
