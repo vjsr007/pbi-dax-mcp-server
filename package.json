@@ -1,22 +1,53 @@
 {
   "name": "pbi-dax-mcp-server",
-  "version": "0.1.0",
-  "description": "MCP server to test DAX queries against Power BI datasets via REST/XMLA endpoints",
+  "version": "1.0.0",
+  "description": "Enhanced MCP server for Power BI DAX query execution, validation, optimization, and intelligent assistance with comprehensive error handling and template system",
   "private": true,
   "type": "module",
+  "keywords": [
+    "power-bi",
+    "dax",
+    "mcp-server",
+    "model-context-protocol",
+    "data-analytics",
+    "business-intelligence",
+    "query-validation",
+    "template-engine",
+    "intelligent-prompts"
+  ],
+  "author": "Enhanced Power BI DAX MCP Server",
+  "license": "MIT",
   "scripts": {
     "build": "tsc -p .",
     "start": "node ./dist/server.js",
+    "start:simple": "node ./dist/server-simple.js",
+    "start:enhanced": "node ./dist/server-enhanced.js",
     "dev": "tsx watch ./src/server.ts",
-  "typecheck": "tsc -p . --noEmit",
-  "cli": "node ./dist/cli.js",
-  "list": "node ./dist/cli.js list"
+    "dev:simple": "tsx watch ./src/server-simple.ts",
+    "dev:enhanced": "tsx watch ./src/server-enhanced.ts",
+    "typecheck": "tsc -p . --noEmit",
+    "cli": "node ./dist/cli.js",
+    "list": "node ./dist/cli.js list",
+    "validate": "node ./dist/cli.js validate",
+    "template": "node ./dist/cli.js template",
+    "health": "node ./dist/cli.js health"
   },
+  "main": "./dist/server.js",
+  "exports": {
+    ".": "./dist/server.js",
+    "./enhanced": "./dist/server-enhanced.js",
+    "./cli": "./dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
   "dependencies": {
     "@azure/msal-node": "^2.9.2",
-  "@azure/identity": "^4.5.0",
-  "@modelcontextprotocol/sdk": "^1.5.0",
-  "zod": "^3.23.8",
+    "@azure/identity": "^4.5.0",
+    "@modelcontextprotocol/sdk": "^1.5.0",
+    "zod": "^3.23.8",
     "undici": "^6.19.8"
   },
   "devDependencies": {
@@ -25,5 +56,47 @@
     "ts-node": "^10.9.2",
     "tsx": "^4.19.2",
     "typescript": "^5.6.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/pbi-dax-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/pbi-dax-mcp-server/issues"
+  },
+  "homepage": "https://github.com/your-org/pbi-dax-mcp-server#readme",
+  "capabilities": {
+    "tools": [
+      "powerbi_run_dax",
+      "powerbi_validate_dax",
+      "powerbi_generate_template",
+      "powerbi_get_schema",
+      "powerbi_list_datasets",
+      "powerbi_health",
+      "powerbi_list_templates"
+    ],
+    "resources": [
+      "powerbi://docs/{type}",
+      "powerbi://templates/{category}"
+    ],
+    "prompts": [
+      "analyze_dax",
+      "generate_dax_solution",
+      "explain_dax_concept"
+    ],
+    "features": [
+      "dax-validation",
+      "syntax-checking",
+      "performance-optimization",
+      "template-generation",
+      "schema-analysis",
+      "intelligent-prompts",
+      "error-recovery",
+      "comprehensive-logging",
+      "telemetry-collection"
+    ]
   }
 }
